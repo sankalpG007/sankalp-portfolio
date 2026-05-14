@@ -119,14 +119,13 @@ export default function Hero() {
               View My Work
               <FiArrowDown size={16} />
             </a>
-            <a
-              href={personal.resumeUrl}
-              download
-              className="btn-outline flex items-center gap-2"
-            >
-              <FiDownload size={16} />
-              Download Resume
-            </a>
+      <a
+  href={personal.resumeUrl}
+  download
+  className="btn"
+>
+  Download Resume
+</a>
           </motion.div>
 
           {/* Social Links */}
