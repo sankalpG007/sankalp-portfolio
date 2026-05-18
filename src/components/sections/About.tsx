@@ -2,7 +2,7 @@
 import { useInView } from 'react-intersection-observer';
 import { motion } from 'framer-motion';
 import CountUp from 'react-countup';
-import { FiMapPin, FiMail, FiGithub, FiLinkedin } from 'react-icons/fi';
+import { FiMapPin, FiMail} from 'react-icons/fi';
 import { personal, stats } from '../../data/portfolio';
 
 export default function About() {
