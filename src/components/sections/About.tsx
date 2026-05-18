@@ -52,24 +52,7 @@ export default function About() {
               ))}
             </div>
 
-            <div className="flex gap-4">
-              <a
-                href={personal.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-outline flex items-center gap-2 text-sm py-2"
-              >
-                <FiGithub size={16} /> GitHub
-              </a>
-              <a
-                href={personal.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-outline flex items-center gap-2 text-sm py-2"
-              >
-                <FiLinkedin size={16} /> LinkedIn
-              </a>
-            </div>
+            
           </motion.div>
 
           {/* Right: Stats */}
@@ -102,30 +85,7 @@ export default function About() {
         </div>
 
         {/* GitHub stats embed */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.5 }}
-          className="mt-20 glass rounded-2xl p-8"
-        >
-          <p className="section-label mb-6">// github activity</p>
-          <div className="flex flex-wrap gap-6 justify-center">
-            <img
-              src={`https://github-readme-stats.vercel.app/api?username=sankalpg007&show_icons=true&theme=transparent&hide_border=true&title_color=6C63FF&text_color=A8A0FF&icon_color=00D4FF`}
-              alt="GitHub Stats"
-              className="rounded-xl max-w-full"
-              loading="lazy"
-              onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }}
-            />
-            <img
-              src={`https://github-readme-stats.vercel.app/api/top-langs/?username=sankalpg007&layout=compact&theme=transparent&hide_border=true&title_color=6C63FF&text_color=A8A0FF`}
-              alt="Top Languages"
-              className="rounded-xl max-w-full"
-              loading="lazy"
-              onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }}
-            />
-          </div>
-        </motion.div>
+       
       </div>
     </section>
   );

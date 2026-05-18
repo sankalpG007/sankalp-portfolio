@@ -40,11 +40,13 @@ export default function Skills() {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.15 });
 
   const activeData = categories.find(c => c.key === active)!;
-  const activeSkills = skills[active as keyof typeof skills] as SkillItem[];
+  const activeSkills = skills[active as keyof Pick<typeof skills,
+  'programming' | 'analytics' | 'mlai' | 'bi'
+>] as SkillItem[];
 
   return (
     <section id="skills" className="relative py-28 bg-void">
-      <div className="absolute inset-0 bg-grid" />
+      <div className="absolute inset-0 bg-grid pointer-events-none" />
       <div className="relative max-w-7xl mx-auto px-6">
         <motion.div
           ref={ref}
@@ -65,6 +67,7 @@ export default function Skills() {
         <div className="flex flex-wrap gap-3 mb-10">
           {categories.map((cat, i) => (
             <motion.button
+              type="button"
               key={cat.key}
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}

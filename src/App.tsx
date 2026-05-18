@@ -18,8 +18,8 @@ export default function App() {
   return (
     <div className="relative min-h-screen bg-void text-white">
       {/* Global effects */}
-      <Cursor />
-      <Particles count={50} />
+      // <Cursor />
+// <Particles count={50} />
 
       {/* Navigation */}
       <Navbar />

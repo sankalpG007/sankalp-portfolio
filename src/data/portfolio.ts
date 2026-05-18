@@ -11,7 +11,7 @@ export const personal = {
     Currently pursuing my MCA at Ramdeobaba University, Nagpur, while working at SS Infotech as a Data Analyst.`,
   location: 'Nagpur, India',
   email: 'sankalpwork880@gmail.com',
-  linkedin: 'http://linkedin.com/in/sankalp-singh-48670b21a/',
+  linkedin: 'https://linkedin.com/in/sankalp-singh-48670b21a/',
   github: 'https://github.com/sankalpg007',
   resumeUrl: '/Sankalp_Singh_Resume.pdf',
 };
