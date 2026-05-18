@@ -7,9 +7,9 @@ import emailjs from '@emailjs/browser';
 import { personal } from '../../data/portfolio';
 
 // Replace these with your actual EmailJS credentials
-const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';
-const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
-const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY';
+const EMAILJS_SERVICE_ID = 'service_ta040al';
+const EMAILJS_TEMPLATE_ID = 'template_3r7ny5o';
+const EMAILJS_PUBLIC_KEY = '_YY9QbKT3P4x_2uk7';
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
@@ -28,16 +28,32 @@ export default function Contact() {
     setStatus('loading');
     try {
       await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        { from_name: form.name, from_email: form.email, subject: form.subject, message: form.message },
-        EMAILJS_PUBLIC_KEY
-      );
+  EMAILJS_SERVICE_ID,
+  EMAILJS_TEMPLATE_ID,
+  {
+    from_name: form.name,
+    from_email: form.email,
+    subject: form.subject,
+    message: form.message,
+    to_name: 'Sankalp Singh',
+  },
+  EMAILJS_PUBLIC_KEY
+);
       setStatus('success');
       setForm({ name: '', email: '', subject: '', message: '' });
-    } catch {
-      setStatus('error');
-    }
+  } catch (error: any) {
+  console.log('FULL ERROR:', error);
+
+  if (error?.text) {
+    console.log('ERROR TEXT:', error.text);
+  }
+
+  if (error?.status) {
+    console.log('STATUS:', error.status);
+  }
+
+  setStatus('error');
+}
     setTimeout(() => setStatus('idle'), 5000);
   };
 
