@@ -170,13 +170,12 @@ export default function Hero() {
               <div className="absolute inset-4 rounded-full border border-accent-cyan/10" />
 
               {/* Avatar */}
-              <div className="w-56 h-56 rounded-full bg-gradient-to-br from-accent via-accent-violet to-accent-cyan flex items-center justify-center shadow-2xl animate-pulse-glow">
-                <span
-                  className="font-display font-black text-white"
-                  style={{ fontSize: '5rem', letterSpacing: '-0.05em' }}
-                >
-                  S
-                </span>
+              <div className="w-56 h-56 rounded-full overflow-hidden shadow-2xl animate-pulse-glow border-4 border-white/10">
+                <img
+                  src="/profile.jpg"
+                  alt="Sankalp Singh"
+                  className="w-full h-full object-cover"
+                />
               </div>
 
               {/* Floating tech badges */}
