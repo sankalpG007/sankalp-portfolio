@@ -165,6 +165,7 @@ export default function Hero() {
               className="relative w-80 h-80 rounded-full flex items-center justify-center"
               style={{ animation: 'float 6s ease-in-out infinite' }}
             >
+              
               {/* Outer ring */}
               <div className="absolute inset-0 rounded-full border border-accent/20 animate-spin-slow" />
               <div className="absolute inset-4 rounded-full border border-accent-cyan/10" />
@@ -179,6 +180,7 @@ export default function Hero() {
               </div>
 
               {/* Floating tech badges */}
+
               {[
                 { label: 'Python', pos: 'top-0 left-0', color: '#6C63FF', emoji: '🐍' },
                 { label: 'Power BI', pos: 'top-0 right-0', color: '#F59E0B', emoji: '📊' },
