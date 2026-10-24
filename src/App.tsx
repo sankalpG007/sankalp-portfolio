@@ -1,8 +1,4 @@
-// src/App.tsx
-// Main application component - assembles all sections
 
-import Cursor from './components/ui/Cursor';
-import Particles from './components/ui/Particles';
 import Navbar from './components/ui/Navbar';
 import Footer from './components/ui/Footer';
 import Hero from './components/sections/Hero';
@@ -13,24 +9,20 @@ import Projects from './components/sections/Projects';
 import Certifications from './components/sections/Certifications';
 import Leadership from './components/sections/Leadership';
 import Contact from './components/sections/Contact';
+import Cursor from './components/ui/Cursor';
 
 export default function App() {
   return (
     <div className="relative min-h-screen bg-void text-white">
-      {/* Global effects */}
-       <Cursor />
- <Particles count={50} />
-
-      {/* Navigation */}
+      <Cursor />
       <Navbar />
 
-      {/* Main content */}
       <main>
         <Hero />
         <About />
         <Skills />
-        <Timeline />
         <Projects />
+        <Timeline />
         <Certifications />
         <Leadership />
         <Contact />

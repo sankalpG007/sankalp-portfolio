@@ -1,87 +1,120 @@
-// src/components/ui/Cursor.tsx
-
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function Cursor() {
-  const dotRef = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
+  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    let mouseX = 0;
-    let mouseY = 0;
+    const finePointer = window.matchMedia(
+      '(hover: hover) and (pointer: fine)'
+    );
 
-    let ringX = 0;
-    let ringY = 0;
+    setEnabled(finePointer.matches);
 
-    let scale = 1;
-
-    let animId: number;
-
-    const onMove = (e: MouseEvent) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-
-      // Small center dot
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${mouseX - 4}px, ${mouseY - 4}px, 0)`;
-      }
+    const handlePointerChange = (event: MediaQueryListEvent) => {
+      setEnabled(event.matches);
     };
 
-    const animate = () => {
-      ringX += (mouseX - ringX) * 0.15;
-      ringY += (mouseY - ringY) * 0.15;
-
-      if (ringRef.current) {
-        ringRef.current.style.transform = `
-          translate3d(${ringX - 18}px, ${ringY - 18}px, 0)
-          scale(${scale})
-        `;
-      }
-
-      animId = requestAnimationFrame(animate);
-    };
-
-    const onEnterLink = () => {
-      scale = 1.8;
-
-      if (dotRef.current) {
-        dotRef.current.style.opacity = '0';
-      }
-    };
-
-    const onLeaveLink = () => {
-      scale = 1;
-
-      if (dotRef.current) {
-        dotRef.current.style.opacity = '1';
-      }
-    };
-
-    window.addEventListener('mousemove', onMove);
-
-    document.querySelectorAll('a, button, [role="button"]').forEach((el) => {
-      el.addEventListener('mouseenter', onEnterLink);
-      el.addEventListener('mouseleave', onLeaveLink);
-    });
-
-    animId = requestAnimationFrame(animate);
+    finePointer.addEventListener('change', handlePointerChange);
 
     return () => {
-      window.removeEventListener('mousemove', onMove);
-
-      document.querySelectorAll('a, button, [role="button"]').forEach((el) => {
-        el.removeEventListener('mouseenter', onEnterLink);
-        el.removeEventListener('mouseleave', onLeaveLink);
-      });
-
-      cancelAnimationFrame(animId);
+      finePointer.removeEventListener('change', handlePointerChange);
     };
   }, []);
 
+  useEffect(() => {
+    if (!enabled) return;
+
+    const dot = document.querySelector<HTMLElement>('.cursor-dot');
+    const ring = document.querySelector<HTMLElement>('.cursor-ring');
+
+    if (!dot || !ring) return;
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let ringX = mouseX;
+    let ringY = mouseY;
+    let animationFrame = 0;
+
+    const moveCursor = (event: MouseEvent) => {
+      mouseX = event.clientX;
+      mouseY = event.clientY;
+
+      dot.style.left = `${mouseX}px`;
+      dot.style.top = `${mouseY}px`;
+    };
+
+    const animateRing = () => {
+      ringX += (mouseX - ringX) * 0.16;
+      ringY += (mouseY - ringY) * 0.16;
+
+      ring.style.left = `${ringX}px`;
+      ring.style.top = `${ringY}px`;
+
+      animationFrame = requestAnimationFrame(animateRing);
+    };
+
+    const handlePointerDown = () => {
+      document.body.classList.add('cursor-clicking');
+    };
+
+    const handlePointerUp = () => {
+      document.body.classList.remove('cursor-clicking');
+    };
+
+    const handleHover = (event: MouseEvent) => {
+      const target = event.target;
+
+      if (!(target instanceof Element)) return;
+
+      const interactive = target.closest(
+        'a, button, input, textarea, select, [role="button"], .project-card'
+      );
+
+      document.body.classList.toggle(
+        'cursor-hovering',
+        Boolean(interactive)
+      );
+    };
+
+    const handleMouseLeave = () => {
+  document.body.classList.add('cursor-hidden');
+};
+
+const handleMouseEnter = () => {
+  document.body.classList.remove('cursor-hidden');
+};
+
+    window.addEventListener('mousemove', moveCursor);
+    window.addEventListener('mousedown', handlePointerDown);
+    window.addEventListener('mouseup', handlePointerUp);
+    window.addEventListener('mouseover', handleHover);
+    document.documentElement.addEventListener('mouseleave', handleMouseLeave);
+    document.documentElement.addEventListener('mouseenter', handleMouseEnter);
+
+    animateRing();
+
+    return () => {
+      cancelAnimationFrame(animationFrame);
+      window.removeEventListener('mousemove', moveCursor);
+      window.removeEventListener('mousedown', handlePointerDown);
+      window.removeEventListener('mouseup', handlePointerUp);
+      window.removeEventListener('mouseover', handleHover);
+      document.documentElement.removeEventListener('mouseleave', handleMouseLeave);
+      document.documentElement.removeEventListener('mouseenter', handleMouseEnter);
+      document.body.classList.remove(
+        'cursor-clicking',
+        'cursor-hovering',
+        'cursor-hidden'
+      );
+    };
+  }, [enabled]);
+
+  if (!enabled) return null;
+
   return (
     <>
-      <div ref={dotRef} className="cursor-dot" />
-      <div ref={ringRef} className="cursor-ring" />
+      <div className="cursor-ring" aria-hidden="true" />
+      <div className="cursor-dot" aria-hidden="true" />
     </>
   );
 }

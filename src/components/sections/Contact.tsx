@@ -7,7 +7,7 @@ import emailjs from '@emailjs/browser';
 import { personal } from '../../data/portfolio';
 
 // Replace these with your actual EmailJS credentials
-const EMAILJS_SERVICE_ID = 'service_ta040al';
+const EMAILJS_SERVICE_ID = 'service_27ti8dk';
 const EMAILJS_TEMPLATE_ID = 'template_3r7ny5o';
 const EMAILJS_PUBLIC_KEY = '_YY9QbKT3P4x_2uk7';
 
@@ -31,10 +31,11 @@ export default function Contact() {
   EMAILJS_SERVICE_ID,
   EMAILJS_TEMPLATE_ID,
   {
-    from_name: form.name,
-    from_email: form.email,
-    subject: form.subject,
-    message: form.message,
+    // Include common aliases so existing EmailJS templates can map their configured fields.
+    name: form.name, from_name: form.name,
+    email: form.email, from_email: form.email, reply_to: form.email,
+    title: form.subject, subject: form.subject,
+    message: form.message, time: new Date().toLocaleString(),
     to_name: 'Sankalp Singh',
   },
   EMAILJS_PUBLIC_KEY
@@ -74,7 +75,7 @@ export default function Contact() {
             Let's <span className="gradient-text">Connect</span>
           </h2>
           <p className="text-white/40 text-lg mb-16 max-w-xl">
-            Open to full-time roles, freelance projects, collaborations, and hackathons. Let's build something great.
+            Open to AI/ML engineering, Python development, data automation, freelance projects, and technical collaborations. Let’s build something useful.
           </p>
         </motion.div>
 

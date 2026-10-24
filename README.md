@@ -237,3 +237,14 @@ MIT License — feel free to use and adapt.
 ---
 
 **Built with ❤️ by Sankalp Singh | sankalpwork880@gmail.com**
+
+## Portfolio refresh (October 2026)
+
+This version refreshes the complete site around a dark navy / violet / cyan editorial design inspired by the supplied reference. It includes a responsive hero composition, generated CSS project visuals, updated resume-grounded experience and projects, skills panels, experience/education timeline, credentials, leadership, and contact form.
+
+### Before publishing
+
+1. Replace `public/Sankalp_Singh_Resume.pdf` with the latest resume when ready. The download CTA points to this file.
+2. Confirm the EmailJS service/template configuration in `src/components/sections/Contact.tsx` and test a real submission.
+3. Project code links intentionally point to the public GitHub profile until individual repository URLs are confirmed; update `github` in `src/data/portfolio.ts` per project when available.
+4. Run `npm ci`, `npm run build`, then `npm run dev` and test desktop/mobile navigation, theme toggle, resume download, project dialogs, and contact submission before deploying.
