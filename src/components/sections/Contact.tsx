@@ -7,7 +7,7 @@ import emailjs from '@emailjs/browser';
 import { personal } from '../../data/portfolio';
 
 // Replace these with your actual EmailJS credentials
-const EMAILJS_SERVICE_ID = 'service_27ti8dk';
+const EMAILJS_SERVICE_ID = 'service_ta040al';
 const EMAILJS_TEMPLATE_ID = 'template_3r7ny5o';
 const EMAILJS_PUBLIC_KEY = '_YY9QbKT3P4x_2uk7';
 
@@ -23,40 +23,64 @@ export default function Contact() {
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatus('loading');
-    try {
-      await emailjs.send(
-  EMAILJS_SERVICE_ID,
-  EMAILJS_TEMPLATE_ID,
-  {
-    // Include common aliases so existing EmailJS templates can map their configured fields.
-    name: form.name, from_name: form.name,
-    email: form.email, from_email: form.email, reply_to: form.email,
-    title: form.subject, subject: form.subject,
-    message: form.message, time: new Date().toLocaleString(),
-    to_name: 'Sankalp Singh',
-  },
-  EMAILJS_PUBLIC_KEY
-);
-      setStatus('success');
-      setForm({ name: '', email: '', subject: '', message: '' });
-  } catch (error: any) {
-  console.log('FULL ERROR:', error);
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
 
-  if (error?.text) {
-    console.log('ERROR TEXT:', error.text);
+  if (status === 'loading') return;
+
+  setStatus('loading');
+
+  try {
+    const templateParams = {
+      name: form.name.trim(),
+      from_name: form.name.trim(),
+      email: form.email.trim(),
+      from_email: form.email.trim(),
+      reply_to: form.email.trim(),
+      subject: form.subject.trim(),
+      title: form.subject.trim(),
+      message: form.message.trim(),
+      time: new Date().toLocaleString(),
+      to_name: 'Sankalp Singh',
+    };
+
+    const response = await emailjs.send(
+      EMAILJS_SERVICE_ID,
+      EMAILJS_TEMPLATE_ID,
+      templateParams,
+      EMAILJS_PUBLIC_KEY
+    );
+
+    console.log('EmailJS success:', response.status, response.text);
+
+    setStatus('success');
+    setForm({
+      name: '',
+      email: '',
+      subject: '',
+      message: '',
+    });
+
+  } catch (error: unknown) {
+    console.error('EmailJS sending failed:', error);
+
+    if (typeof error === 'object' && error !== null) {
+      const emailError = error as {
+        status?: number;
+        text?: string;
+      };
+
+      console.error('EmailJS status:', emailError.status);
+      console.error('EmailJS message:', emailError.text);
+    }
+
+    setStatus('error');
   }
 
-  if (error?.status) {
-    console.log('STATUS:', error.status);
-  }
-
-  setStatus('error');
-}
-    setTimeout(() => setStatus('idle'), 5000);
-  };
+  setTimeout(() => {
+    setStatus('idle');
+  }, 5000);
+};
 
   const inputClass = `w-full px-4 py-3 rounded-xl glass border border-white/10 bg-transparent text-white placeholder-white/25 
     font-body text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all`;
