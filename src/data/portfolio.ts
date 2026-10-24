@@ -69,7 +69,8 @@ export const projects = [
     tech: ['Python', 'LangChain', 'TinyLlama', 'FAISS', 'REST APIs', 'Streamlit'], category: 'ai',
     metrics: [{ label: 'Response relevance', value: '~35% lift' }, { label: 'Latency', value: '~25% lower' }, { label: 'Interactions', value: '100+ / session' }],
     features: ['Persistent conversational memory', 'Semantic vector retrieval with FAISS', 'Local LLM inference', 'Multi-turn session tracking', 'Conversation history and reset controls'],
-    github: 'https://agenticmemoryassistant-aitnbhngopfsirb3jmgekk.streamlit.app/', demo: null, color: '#7C6CFF', icon: '◉', featured: true, visual: 'memory', number: '01',
+     github: 'https://github.com/sankalpg007',
+demo: 'https://agenticmemoryassistant-aitnbhngopfsirb3jmgekk.streamlit.app/', color: '#7C6CFF', icon: '◉', featured: true, visual: 'memory', number: '01',
   },
   {
     id: 2, title: 'AI Financial Expense Analyzer', subtitle: 'Machine learning + financial insights',
@@ -78,7 +79,8 @@ export const projects = [
     tech: ['Python', 'Pandas', 'Scikit-learn', 'REST APIs', 'Streamlit', 'Data Visualization'], category: 'ml',
     metrics: [{ label: 'Records', value: '10K+' }, { label: 'Categorization', value: '~30% better' }, { label: 'Decision speed', value: '~40% faster' }],
     features: ['CSV and spreadsheet ingestion', 'Data validation and preprocessing', 'Expense classification pipeline', 'Trend analysis and visual dashboards', 'Cloud deployment on Render'],
-    github: 'https://aifinancialexpenseanalyzer-mfamxldfiyfgz6npwx7foh.streamlit.app/', demo: null, color: '#13C7F5', icon: '▥', featured: true, visual: 'finance', number: '02',
+    github: 'https://github.com/sankalpg007',
+demo: 'https://aifinancialexpenseanalyzer-mfamxldfiyfgz6npwx7foh.streamlit.app/', color: '#13C7F5', icon: '▥', featured: true, visual: 'finance', number: '02',
   },
   {
     id: 3, title: 'Enterprise BI & Data Automation', subtitle: 'Tech Mahindra collaboration',
